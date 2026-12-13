@@ -10,6 +10,7 @@
   <a href="#快速安装"><strong>快速安装</strong></a> ·
   <a href="./compose.yaml">Compose 模板</a> ·
   <a href="#局域网投屏">局域网投屏</a> ·
+  <a href="#意见反馈">意见反馈</a> ·
   <a href="https://github.com/lincolnpark2000/Lodir-Releases/releases">下载发行版</a>
 </p>
 
@@ -29,7 +30,7 @@ Lodir（Local Directory）是一款自托管的网页文件管理器。挂载 NA
   <a href="#存储空间与回收站">空间清理</a>
 </p>
 
-> 截图使用开发版界面、演示数据和 [Unsplash](https://unsplash.com/license) 风景照片。`v1.0.0` 可以在文件夹里切换瀑布流、全屏刷视频。独立照片墙、最近记录和新版手机导航等功能请以所装版本为准。
+> 截图使用 `v1.1.0` 界面、演示数据和 [Unsplash](https://unsplash.com/license) 风景照片。独立照片墙、最近记录和新版手机导航从 `v1.1.0` 开始提供。
 
 ## 家庭网盘
 
@@ -368,3 +369,12 @@ docker compose ps
 - **升级**　备份后再更新镜像。使用 `latest` 时，在原目录运行 `docker compose pull` 和 `docker compose up -d`。使用固定版本时先更新镜像标签。启用投屏时，两条命令都要带上两份配置。**不要用 `docker compose down -v` 升级**，它会移除命名卷。
 - **WebDAV**　启用后，客户端可连接 `/dav/存储源名/`，使用 Lodir 用户名和「设置 → API 标记」生成的令牌。WebDAV 删除的文件可能无法从网盘回收站恢复。
 
+## 意见反馈
+
+桌面端打开「设置 → 意见反馈」，手机端打开「我的 → 意见反馈」。填写问题或建议后，Lodir 会打开预填的 GitHub Issue，登录 GitHub 后即可确认提交。也可以直接前往 [Lodir-Releases Issues](https://github.com/lincolnpark2000/Lodir-Releases/issues)。
+
+如果管理员为实例配置了有权写入该仓库 Issues 的 GitHub 令牌，已登录 Lodir 的用户可以在页面内直接提交。两种方式提交的反馈都会公开显示在同一个仓库。
+
+## 第三方组件
+
+Go 文件引擎及原生查看器源自 [FileBrowser Quantum](https://github.com/gtsteffaniak/filebrowser)。镜像内的 `/usr/share/doc/lodir/` 包含许可证和上游声明。各版本附件中的 `ffmpeg-source.zip` 提供镜像使用的 Alpine FFmpeg 源码、补丁和构建配方，`alpine-packages.tsv` 列出镜像内其余 Alpine 包的版本及源码提交。
