@@ -1,0 +1,45 @@
+# Lodir 可选扩展 · 局域网 DLNA 投屏（Linux）
+#
+# 本文件和 compose.yaml 放在同一目录，两份配置合并使用。
+# 启用：docker compose -f compose.yaml -f compose.dlna.yaml up -d
+# 查看：docker compose -f compose.yaml -f compose.dlna.yaml ps
+# 停用：docker compose -f compose.yaml -f compose.dlna.yaml stop dlna
+# 只在电脑、手机上看视频时，单独使用 compose.yaml 即可。
+
+services:
+  # 给主服务追加投屏设置。网页端口、资料目录、账户数据仍由主模板管理。
+  lodir:
+    environment:
+      # 填电视访问 NAS 的端口，也就是主模板中 18081:8080 左边的数字。
+      # 例如改成 19081:8080 后，在同目录的 .env 中写一行 LODIR_DLNA_PORT=19081。
+      # 这里仅用于生成媒体地址，不会修改网页端口映射。
+      LODIR_DLNA_PORT: "${LODIR_DLNA_PORT:-18081}"
+    volumes:
+      # 与发现服务共享本地通信套接字，不存放用户文件。
+      - dlna-runtime:/run/lodir-dlna
+
+  dlna:
+    # 保持与主模板相同的镜像版本。此服务无需挂载网盘、数据库或账号配置。
+    image: lincolnpark2000/lodir:latest
+    restart: unless-stopped
+    # 通过宿主机网络发现局域网播放器。NAS 与电视需能互通并允许 SSDP 组播。
+    network_mode: host
+    # 先创建通信目录，再切换到 node 用户运行设备发现服务。
+    user: "0:0"
+    command:
+      - /bin/sh
+      - -ec
+      - |
+        install -d -o node -g node -m 0770 /run/lodir-dlna/sockets
+        exec su -s /bin/sh -c 'node server/dlna-discovery.mjs' node
+    volumes:
+      - dlna-runtime:/run/lodir-dlna
+    # 健康检查验证发现服务能响应请求，电视是否在线需在播放器里查看。
+    healthcheck:
+      test: ["CMD", "node", "-e", "require('node:http').get({socketPath:'/run/lodir-dlna/sockets/discovery.sock',path:'/health'},r=>process.exit(r.statusCode===204?0:1)).on('error',()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      start_period: 10s
+
+volumes:
+  dlna-runtime:

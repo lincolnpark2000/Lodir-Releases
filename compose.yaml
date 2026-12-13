@@ -1,0 +1,23 @@
+# Lodir 家庭网盘 · Docker Compose / Dockge（Linux x86-64）
+# 可直接试用。运行 docker compose up -d 后，打开 http://服务器地址:18081。
+
+services:
+  lodir:
+    image: lincolnpark2000/lodir:latest
+    restart: unless-stopped
+    ports:
+      - "18081:8080" # 端口冲突时改左边
+    volumes:
+      - data:/var/lib/lodir/data
+      - state:/var/lib/lodir/state
+
+      # 指向 /folder 的挂载三选一。接入已有文件时，换成 NAS 上的实际路径。
+      - files:/folder           # 从空网盘开始
+      # - /srv/media:/folder    # 已有目录，读写
+      # - /srv/media:/folder:ro # 已有目录，只读
+
+# Docker 命名卷。升级时请保留这些卷，避免使用 docker compose down -v。
+volumes:
+  data:  # 账号、权限、配置和数据库
+  state: # 界面偏好、分享、回收站记录和续传进度
+  files: # 上传的照片、视频和文档
