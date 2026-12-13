@@ -11,7 +11,6 @@ services:
   lodir:
     image: lincolnpark2000/lodir:latest
     restart: unless-stopped
-    stop_grace_period: 45s
     ports:
       - "18081:8080"
     volumes:
@@ -29,14 +28,11 @@ volumes:
 
 ## Docker Compose 安装包
 
-1. 从 [GitHub Releases](https://github.com/lincolnpark2000/Lodir-Releases/releases) 下载并解压 `lodir-vX.Y.Z-compose.zip`。
-2. 进入解压目录。默认使用 Docker 卷存放数据。如果要管理已有目录，在 `.env` 中将 `LODIR_FILES` 设为该目录的绝对路径，并给予容器内 UID 1000 所需的权限。
-3. 运行 `docker compose up -d`，然后打开 `http://服务器地址:18081`。也可将压缩包内的 `compose.yaml` 和 `.env` 导入 Dockge。
-4. 首次启动时，在 `docker compose logs lodir` 或 Dockge 日志中查找 `Generated initial admin password`。用该账号和初始密码登录后修改密码。
+从 [GitHub Releases](https://github.com/lincolnpark2000/Lodir-Releases/releases) 下载并解压 `lodir-vX.Y.Z-compose.zip`。进入解压目录运行 `docker compose up -d`，然后打开 `http://服务器地址:18081`。在 `docker compose logs lodir` 中查找 `Generated initial admin password`，用该账号和初始密码登录后修改密码。
 
-当前镜像面向 `linux/amd64`。Compose 安装包固定到对应版本的镜像。服务端口可通过 `.env` 的 `LODIR_PORT` 修改。
+当前镜像面向 `linux/amd64`。安装包默认使用对应版本的镜像和 Docker 数据卷。若要管理服务器上的已有目录，可将 `files:/folder` 中的 `files` 改成目录的绝对路径，并给予容器用户 UID 1000 所需权限。
 
-如需在 Linux 上使用 DLNA 投屏，运行 `docker compose --profile dlna up -d`，并让服务器、浏览器和播放设备处于可互通的局域网。
+Linux 局域网投屏可用 `docker compose -f compose.yaml -f compose.dlna.yaml up -d` 启用。如果改了网页端口，将 `LODIR_DLNA_PORT` 设为同一个端口。`v1.0.0` 安装包使用 `docker compose --profile dlna up -d`。
 
 ## 第三方组件
 
