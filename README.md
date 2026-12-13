@@ -368,6 +368,3 @@ docker compose ps
 - **升级**　备份后再更新镜像。使用 `latest` 时，在原目录运行 `docker compose pull` 和 `docker compose up -d`。使用固定版本时先更新镜像标签。启用投屏时，两条命令都要带上两份配置。**不要用 `docker compose down -v` 升级**，它会移除命名卷。
 - **WebDAV**　启用后，客户端可连接 `/dav/存储源名/`，使用 Lodir 用户名和「设置 → API 标记」生成的令牌。WebDAV 删除的文件可能无法从网盘回收站恢复。
 
-## 第三方组件
-
-Go 文件引擎及原生查看器源自 [FileBrowser Quantum](https://github.com/gtsteffaniak/filebrowser)。镜像内的 `/usr/share/doc/lodir/` 包含许可证和上游声明。各版本附件中的 `ffmpeg-source.zip` 提供镜像使用的 Alpine FFmpeg 源码、补丁和构建配方，`alpine-packages.tsv` 列出镜像内其余 Alpine 包的版本及源码提交。
